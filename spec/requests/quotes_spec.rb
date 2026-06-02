@@ -46,5 +46,17 @@ RSpec.describe "Quotes", type: :request do
 
       expect(response.body).to include("Fastest")
     end
+
+    it "renders the quotes table for an off-catalogue request" do
+      request = create(:quote_request, :off_catalogue)
+      create(:quote, quote_request: request, supplier: create(:supplier, name: "Cheap Co"), price_pence: 10_00)
+
+      get quote_request_path(request)
+
+      aggregate_failures do
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("Reclaimed Victorian bricks", "pallet")
+      end
+    end
   end
 end
