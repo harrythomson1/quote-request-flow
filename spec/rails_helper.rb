@@ -48,6 +48,11 @@ RSpec.configure do |config|
   # Let specs call create(:x) / build(:x) without the FactoryBot. prefix.
   config.include FactoryBot::Syntax::Methods
 
+  # Run system specs in a headless browser (Selenium Manager fetches the driver).
+  config.before(:each, type: :system) do
+    driven_by :selenium, using: :headless_chrome, screen_size: [ 1400, 1400 ]
+  end
+
   # You can uncomment this line to turn off ActiveRecord support entirely.
   # config.use_active_record = false
 
