@@ -8,17 +8,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 # Start the dev server
 bin/rails server
 
-# Run all tests
-bin/rails test
+# Run all specs (model, request, and system)
+bundle exec rspec
 
-# Run a single test file
-bin/rails test test/models/your_model_test.rb
+# Run a single spec file
+bundle exec rspec spec/models/your_model_spec.rb
 
-# Run a single test by line number
-bin/rails test test/models/your_model_test.rb:42
-
-# Run system tests
-bin/rails test:system
+# Run a single spec by line number
+bundle exec rspec spec/models/your_model_spec.rb:42
 
 # Lint
 bundle exec rubocop
@@ -52,4 +49,4 @@ bin/rails db:rollback         # roll back the last migration
 
 **Linting:** RuboCop with the `rubocop-rails-omakase` style guide (no custom overrides beyond the defaults).
 
-**Testing:** Minitest with parallelized workers, fixtures loaded for all tests, Capybara + Selenium for system tests.
+**Testing:** RSpec (`rspec-rails`) with `factory_bot` for test data; Capybara + Selenium (headless Chrome) for system specs. The brief specified RSpec, so the default Minitest `test/` directory was removed in favour of `spec/`.
