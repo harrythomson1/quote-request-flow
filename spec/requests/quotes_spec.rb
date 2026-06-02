@@ -23,6 +23,21 @@ RSpec.describe "Quotes", type: :request do
 
       expect(response).to have_http_status(:unprocessable_content)
     end
+
+    it "accepts an off-catalogue supplier via the 'other' sentinel" do
+      expect {
+        post quote_request_quotes_path(quote_request), params: {
+          quote: { supplier_id: "other", other_supplier_name: "Independent Aggregates Ltd",
+                   price: "30.00", lead_time_days: 6 }
+        }
+      }.to change { quote_request.quotes.count }.by(1)
+
+      quote = quote_request.quotes.last
+      aggregate_failures do
+        expect(quote.supplier).to be_nil
+        expect(quote.supplier_name).to eq("Independent Aggregates Ltd")
+      end
+    end
   end
 
   describe "the request page with quotes" do

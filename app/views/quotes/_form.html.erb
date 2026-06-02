@@ -10,9 +10,22 @@
     </div>
   <% end %>
 
-  <div class="field">
-    <%= f.label :supplier_id, "Supplier" %>
-    <%= f.collection_select :supplier_id, Supplier.order(:name), :id, :name, prompt: "Select supplier" %>
+  <div data-controller="other-option" data-other-option-sentinel-value="other">
+    <div class="field">
+      <%= f.label :supplier_id, "Supplier" %>
+      <%= f.select :supplier_id,
+            options_from_collection_for_select(Supplier.order(:name), :id, :name, quote.supplier_id) +
+              tag.option("Other (not listed)", value: "other", selected: quote.other_supplier_name.present?),
+            { prompt: "Select supplier" },
+            { data: { other_option_target: "select", action: "change->other-option#update" } } %>
+    </div>
+
+    <fieldset class="other-fields" data-other-option-target="fields">
+      <div class="field">
+        <%= f.label :other_supplier_name, "Supplier name" %>
+        <%= f.text_field :other_supplier_name %>
+      </div>
+    </fieldset>
   </div>
 
   <div class="field">

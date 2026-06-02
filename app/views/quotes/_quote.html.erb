@@ -1,6 +1,6 @@
 <tr class="<%= "is-best" if best %>">
   <td>
-    <%= quote.supplier.name %>
+    <%= quote.supplier_name %>
     <% if best %><span class="badge"><%= best_label %></span><% end %>
   </td>
   <td><%= quote.price.format %></td>
