@@ -17,6 +17,8 @@
 
 <section class="quotes">
   <h2>Supplier quotes</h2>
-  <%# The ranked list, best-option highlight, and "add a quote" form arrive in the next slice. %>
-  <p><%= pluralize(@quotes.size, "quote") %> so far.</p>
+  <%= render "quotes/list", quotes: @quotes, quote_request: @quote_request, sort: @sort %>
+
+  <h3>Add a quote</h3>
+  <%= render "quotes/form", quote_request: @quote_request, quote: @quote, sort: @sort %>
 </section>

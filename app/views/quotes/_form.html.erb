@@ -1,0 +1,29 @@
+<%= form_with model: [quote_request, quote], url: quote_request_quotes_path(quote_request, sort: sort) do |f| %>
+  <% if quote.errors.any? %>
+    <div class="errors">
+      <h2><%= pluralize(quote.errors.count, "error") %> stopped this quote being saved:</h2>
+      <ul>
+        <% quote.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :supplier_id, "Supplier" %>
+    <%= f.collection_select :supplier_id, Supplier.order(:name), :id, :name, prompt: "Select supplier" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :price, "Unit price (£)" %>
+    <%= f.number_field :price, value: f.object.price&.to_f, step: 0.01, min: 0 %>
+  </div>
+
+  <div class="field">
+    <%= f.label :lead_time_days, "Lead time (days)" %>
+    <%= f.number_field :lead_time_days, min: 0 %>
+  </div>
+
+  <%= f.submit "Submit quote", class: "button" %>
+<% end %>

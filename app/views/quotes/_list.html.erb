@@ -1,0 +1,21 @@
+<% best_label = sort == "lead_time" ? "Fastest" : "Cheapest" %>
+
+<% if quotes.any? %>
+  <table class="data-table quotes-table">
+    <thead>
+      <tr>
+        <th>Supplier</th>
+        <th>Unit price</th>
+        <th>Total (<%= quote_request.quantity %> <%= quote_request.material.unit %>)</th>
+        <th>Lead time</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% quotes.each_with_index do |quote, index| %>
+        <%= render "quotes/quote", quote: quote, best: index.zero?, best_label: best_label %>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="empty">No quotes yet — be the first supplier to respond.</p>
+<% end %>

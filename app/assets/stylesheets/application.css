@@ -73,3 +73,22 @@ input[type="submit"]:hover { opacity: 0.92; }
 .request-details dd { margin: 0; }
 
 .empty { color: var(--muted); }
+
+.quotes { margin-top: 2rem; }
+.quotes h3 { margin-top: 2rem; }
+
+.badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+
+tr.is-best { background: var(--accent-soft); }
+tr.is-best td { font-weight: 600; }

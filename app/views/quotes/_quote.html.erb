@@ -1,0 +1,9 @@
+<tr class="<%= "is-best" if best %>">
+  <td>
+    <%= quote.supplier.name %>
+    <% if best %><span class="badge"><%= best_label %></span><% end %>
+  </td>
+  <td><%= quote.price.format %></td>
+  <td><%= quote.total.format %></td>
+  <td><%= pluralize(quote.lead_time_days, "day") %></td>
+</tr>
