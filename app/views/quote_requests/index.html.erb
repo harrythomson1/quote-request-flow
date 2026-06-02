@@ -21,8 +21,8 @@
       <% @quote_requests.each do |request| %>
         <% best = request.quotes.min_by(&:price_pence) %>
         <tr>
-          <td><%= request.material.name %></td>
-          <td><%= request.quantity %> <%= request.material.unit %></td>
+          <td><%= request.material_name %></td>
+          <td><%= request.quantity %> <%= request.material_unit %></td>
           <td><%= request.delivery_postcode %></td>
           <td><%= request.quotes.size %></td>
           <td><%= best ? "from #{best.total.format}" : "—" %></td>

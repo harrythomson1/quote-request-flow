@@ -10,9 +10,31 @@
     </div>
   <% end %>
 
-  <div class="field">
-    <%= f.label :material_id, "Material" %>
-    <%= f.collection_select :material_id, Material.order(:name), :id, :label, prompt: "Choose a material" %>
+  <div data-controller="material-choice">
+    <div class="field">
+      <%= f.label :material_id, "Material" %>
+      <%= f.collection_select :material_id, Material.order(:name), :id, :label,
+            { prompt: "Choose a material" }, { data: { material_choice_target: "select" } } %>
+    </div>
+
+    <label class="checkbox-field">
+      <input type="checkbox" id="unlisted_toggle"
+             data-material-choice-target="toggle"
+             data-action="change->material-choice#update"
+             <%= "checked" if quote_request.other_material_name.present? %>>
+      My material isn't listed
+    </label>
+
+    <fieldset class="other-material" data-material-choice-target="fields">
+      <div class="field">
+        <%= f.label :other_material_name, "Material name" %>
+        <%= f.text_field :other_material_name %>
+      </div>
+      <div class="field">
+        <%= f.label :other_material_unit, "Unit" %>
+        <%= f.text_field :other_material_unit, placeholder: "e.g. tonne, m², each" %>
+      </div>
+    </fieldset>
   </div>
 
   <div class="field">

@@ -45,6 +45,20 @@ RSpec.describe "QuoteRequests", type: :request do
 
       expect(response).to have_http_status(:unprocessable_content)
     end
+
+    it "creates an off-catalogue request from the free-text fields" do
+      expect {
+        post quote_requests_path, params: {
+          quote_request: {
+            quantity: 3, delivery_postcode: "ls1 1aa", customer_name: "Jo",
+            customer_email: "jo@example.com",
+            other_material_name: "Reclaimed oak beams", other_material_unit: "each"
+          }
+        }
+      }.to change(QuoteRequest, :count).by(1)
+
+      expect(QuoteRequest.last.material_name).to eq("Reclaimed oak beams")
+    end
   end
 
   describe "GET /quote_requests/:id" do

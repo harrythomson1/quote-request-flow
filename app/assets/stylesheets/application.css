@@ -106,3 +106,12 @@ tr.is-best td { font-weight: 600; }
   background: #fff;
 }
 .sort-option.is-active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.checkbox-field { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; margin: 0 0 0.75rem; cursor: pointer; }
+fieldset.other-material {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.75rem 1rem 0.25rem;
+  margin: 0 0 1rem;
+  max-width: 420px;
+}
