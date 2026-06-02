@@ -27,6 +27,9 @@ class QuoteRequestsController < ApplicationController
   private
 
   def quote_request_params
-    params.expect(quote_request: [ :material_id, :other_material_name, :other_material_unit, :quantity, :delivery_postcode, :customer_name, :customer_email, :notes ])
+    attrs = params.expect(quote_request: [ :material_id, :other_material_name, :other_material_unit, :quantity, :delivery_postcode, :customer_name, :customer_email, :notes ])
+    # "other" is the dropdown's off-catalogue sentinel, not a real material id.
+    attrs[:material_id] = nil if attrs[:material_id] == "other"
+    attrs
   end
 end

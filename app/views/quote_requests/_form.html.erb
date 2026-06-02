@@ -10,20 +10,15 @@
     </div>
   <% end %>
 
-  <div data-controller="material-choice">
+  <div data-controller="material-choice" data-material-choice-other-value="other">
     <div class="field">
       <%= f.label :material_id, "Material" %>
-      <%= f.collection_select :material_id, Material.order(:name), :id, :label,
-            { prompt: "Choose a material" }, { data: { material_choice_target: "select" } } %>
+      <%= f.select :material_id,
+            options_from_collection_for_select(Material.order(:name), :id, :label, quote_request.material_id) +
+              tag.option("Other (not listed)", value: "other", selected: quote_request.other_material_name.present?),
+            { prompt: "Choose a material" },
+            { data: { material_choice_target: "select", action: "change->material-choice#update" } } %>
     </div>
-
-    <label class="checkbox-field">
-      <input type="checkbox" id="unlisted_toggle"
-             data-material-choice-target="toggle"
-             data-action="change->material-choice#update"
-             <%= "checked" if quote_request.other_material_name.present? %>>
-      My material isn't listed
-    </label>
 
     <fieldset class="other-material" data-material-choice-target="fields">
       <div class="field">

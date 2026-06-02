@@ -59,6 +59,24 @@ RSpec.describe "QuoteRequests", type: :request do
 
       expect(QuoteRequest.last.material_name).to eq("Reclaimed oak beams")
     end
+
+    it "treats the dropdown's 'other' sentinel as an off-catalogue request" do
+      expect {
+        post quote_requests_path, params: {
+          quote_request: {
+            material_id: "other", quantity: 3, delivery_postcode: "ls1 1aa",
+            customer_name: "Jo", customer_email: "jo@example.com",
+            other_material_name: "Reclaimed oak beams", other_material_unit: "each"
+          }
+        }
+      }.to change(QuoteRequest, :count).by(1)
+
+      request = QuoteRequest.last
+      aggregate_failures do
+        expect(request.material).to be_nil
+        expect(request.material_name).to eq("Reclaimed oak beams")
+      end
+    end
   end
 
   describe "GET /quote_requests/:id" do

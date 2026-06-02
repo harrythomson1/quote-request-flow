@@ -1,23 +1,21 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Reveals the "my material isn't listed" free-text fields and keeps them
-// mutually exclusive with the catalogue dropdown. Progressive enhancement:
-// with no JS the fields are simply visible and server validation is the guard.
+// Shows the free-text material fields when "Other" is chosen in the dropdown,
+// and clears them otherwise. With no JS the fields stay visible and the server
+// validation is the guard.
 export default class extends Controller {
-  static targets = ["select", "toggle", "fields"]
+  static targets = ["select", "fields"]
+  static values = { other: String }
 
   connect() {
     this.update()
   }
 
   update() {
-    const unlisted = this.toggleTarget.checked
+    const unlisted = this.selectTarget.value === this.otherValue
     this.fieldsTarget.hidden = !unlisted
-    this.selectTarget.disabled = unlisted
 
-    if (unlisted) {
-      this.selectTarget.value = ""
-    } else {
+    if (!unlisted) {
       this.fieldsTarget.querySelectorAll("input").forEach((input) => { input.value = "" })
     }
   }
