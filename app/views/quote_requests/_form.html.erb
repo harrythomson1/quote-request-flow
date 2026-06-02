@@ -1,0 +1,44 @@
+<%= form_with model: quote_request do |f| %>
+  <% if quote_request.errors.any? %>
+    <div class="errors">
+      <h2><%= pluralize(quote_request.errors.count, "error") %> stopped this request being saved:</h2>
+      <ul>
+        <% quote_request.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :material_id, "Material" %>
+    <%= f.collection_select :material_id, Material.order(:name), :id, :label, prompt: "Choose a material" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :quantity %>
+    <%= f.number_field :quantity, min: 1 %>
+  </div>
+
+  <div class="field">
+    <%= f.label :delivery_postcode, "Delivery postcode" %>
+    <%= f.text_field :delivery_postcode %>
+  </div>
+
+  <div class="field">
+    <%= f.label :customer_name, "Your name" %>
+    <%= f.text_field :customer_name %>
+  </div>
+
+  <div class="field">
+    <%= f.label :customer_email, "Your email" %>
+    <%= f.email_field :customer_email %>
+  </div>
+
+  <div class="field">
+    <%= f.label :notes, "Notes (optional)" %>
+    <%= f.text_area :notes, rows: 3 %>
+  </div>
+
+  <%= f.submit "Request quotes", class: "button" %>
+<% end %>

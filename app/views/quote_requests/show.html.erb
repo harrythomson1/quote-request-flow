@@ -1,0 +1,22 @@
+<% content_for :title, "Quote request" %>
+
+<p><%= link_to "← All requests", quote_requests_path %></p>
+
+<h1><%= @quote_request.quantity %> <%= @quote_request.material.unit %> of <%= @quote_request.material.name %></h1>
+
+<dl class="request-details">
+  <dt>Delivery to</dt>
+  <dd><%= @quote_request.delivery_postcode %></dd>
+  <dt>Requested by</dt>
+  <dd><%= @quote_request.customer_name %> (<%= @quote_request.customer_email %>)</dd>
+  <% if @quote_request.notes.present? %>
+    <dt>Notes</dt>
+    <dd><%= @quote_request.notes %></dd>
+  <% end %>
+</dl>
+
+<section class="quotes">
+  <h2>Supplier quotes</h2>
+  <%# The ranked list, best-option highlight, and "add a quote" form arrive in the next slice. %>
+  <p><%= pluralize(@quotes.size, "quote") %> so far.</p>
+</section>

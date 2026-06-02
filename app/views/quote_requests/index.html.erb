@@ -1,0 +1,36 @@
+<% content_for :title, "Quote requests" %>
+
+<div class="page-header">
+  <h1>Quote requests</h1>
+  <%= link_to "Request a quote", new_quote_request_path, class: "button" %>
+</div>
+
+<% if @quote_requests.any? %>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Material</th>
+        <th>Quantity</th>
+        <th>Delivery to</th>
+        <th>Quotes</th>
+        <th>Best quote</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @quote_requests.each do |request| %>
+        <% best = request.quotes.min_by(&:price_pence) %>
+        <tr>
+          <td><%= request.material.name %></td>
+          <td><%= request.quantity %> <%= request.material.unit %></td>
+          <td><%= request.delivery_postcode %></td>
+          <td><%= request.quotes.size %></td>
+          <td><%= best ? "from #{best.total.format}" : "—" %></td>
+          <td><%= link_to "View", request %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="empty">No quote requests yet. <%= link_to "Be the first to request one", new_quote_request_path %>.</p>
+<% end %>

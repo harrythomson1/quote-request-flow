@@ -1,0 +1,7 @@
+<% content_for :title, "Request a quote" %>
+
+<p><%= link_to "← All requests", quote_requests_path %></p>
+
+<h1>Request a quote</h1>
+
+<%= render "form", quote_request: @quote_request %>
