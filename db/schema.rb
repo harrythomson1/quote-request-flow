@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_02_005819) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_02_143704) do
   create_table "materials", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "name", null: false
@@ -36,9 +36,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_02_005819) do
   create_table "quotes", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.integer "lead_time_days", null: false
+    t.string "other_supplier_name"
     t.integer "price_pence", null: false
     t.integer "quote_request_id", null: false
-    t.integer "supplier_id", null: false
+    t.integer "supplier_id"
     t.datetime "updated_at", null: false
     t.index ["quote_request_id", "supplier_id"], name: "index_quotes_on_quote_request_id_and_supplier_id", unique: true
     t.index ["quote_request_id"], name: "index_quotes_on_quote_request_id"
