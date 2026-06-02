@@ -1,9 +1,20 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# Reference data for the quote flow: the materials a customer can request a
+# quote for, and the suppliers who respond. Idempotent, so `bin/rails db:seed`
+# can be run repeatedly without creating duplicates.
+
+materials = [
+  { name: "Concrete blocks",    unit: "pallet" },
+  { name: "Ready-mix concrete", unit: "m³" },
+  { name: "Building sand",      unit: "tonne" },
+  { name: "Steel rebar",        unit: "tonne" },
+  { name: "Insulation board",   unit: "pack" }
+]
+materials.each do |attrs|
+  Material.find_or_create_by!(name: attrs[:name]) { |m| m.unit = attrs[:unit] }
+end
+
+["Travis Perkins", "Jewson", "BuildBase", "MP Moran"].each do |name|
+  Supplier.find_or_create_by!(name: name)
+end
+
+puts "Seeded #{Material.count} materials and #{Supplier.count} suppliers."
