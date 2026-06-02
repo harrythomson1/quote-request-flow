@@ -37,5 +37,14 @@ RSpec.describe "Quotes", type: :request do
         expect(response.body).to include("Cheapest")
       end
     end
+
+    it "labels the best option by lead time when sorted that way" do
+      create(:quote, quote_request: quote_request, supplier: supplier, price_pence: 10_00, lead_time_days: 9)
+      create(:quote, quote_request: quote_request, supplier: create(:supplier, name: "Fast Co"), price_pence: 90_00, lead_time_days: 1)
+
+      get quote_request_path(quote_request, sort: "lead_time")
+
+      expect(response.body).to include("Fastest")
+    end
   end
 end

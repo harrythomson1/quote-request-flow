@@ -17,7 +17,15 @@
 
 <section class="quotes">
   <h2>Supplier quotes</h2>
-  <%= render "quotes/list", quotes: @quotes, quote_request: @quote_request, sort: @sort %>
+
+  <%# Turbo Frame: the Cheapest/Fastest links below re-render just this frame
+      (no full page reload); turbo_action: advance keeps the URL shareable. %>
+  <%= turbo_frame_tag "quotes", data: { turbo_action: "advance" } do %>
+    <% if @quotes.size > 1 %>
+      <%= render "quotes/sort_controls", quote_request: @quote_request, sort: @sort %>
+    <% end %>
+    <%= render "quotes/list", quotes: @quotes, quote_request: @quote_request, sort: @sort %>
+  <% end %>
 
   <h3>Add a quote</h3>
   <%= render "quotes/form", quote_request: @quote_request, quote: @quote, sort: @sort %>

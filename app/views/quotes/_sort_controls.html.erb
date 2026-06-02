@@ -1,0 +1,7 @@
+<div class="sort-controls" role="group" aria-label="Sort quotes">
+  <span class="sort-label">Show best by:</span>
+  <%= link_to "Cheapest", quote_request_path(quote_request, sort: "price"),
+        class: ["sort-option", ("is-active" if sort == "price")] %>
+  <%= link_to "Fastest delivery", quote_request_path(quote_request, sort: "lead_time"),
+        class: ["sort-option", ("is-active" if sort == "lead_time")] %>
+</div>
