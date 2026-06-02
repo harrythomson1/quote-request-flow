@@ -17,6 +17,6 @@ class QuotesController < ApplicationController
   private
 
   def quote_params
-    params.expect(quote: [:supplier_id, :price, :lead_time_days])
+    params.expect(quote: [ :supplier_id, :price, :lead_time_days ])
   end
 end

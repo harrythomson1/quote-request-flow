@@ -10,6 +10,6 @@ class CreateQuotes < ActiveRecord::Migration[8.1]
     end
 
     # One quote per supplier per request (backs the model validation).
-    add_index :quotes, [:quote_request_id, :supplier_id], unique: true
+    add_index :quotes, [ :quote_request_id, :supplier_id ], unique: true
   end
 end

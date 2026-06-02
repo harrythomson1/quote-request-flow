@@ -13,7 +13,7 @@ materials.each do |attrs|
   Material.find_or_create_by!(name: attrs[:name]) { |m| m.unit = attrs[:unit] }
 end
 
-["Travis Perkins", "Jewson", "BuildBase", "MP Moran"].each do |name|
+[ "Travis Perkins", "Jewson", "BuildBase", "MP Moran" ].each do |name|
   Supplier.find_or_create_by!(name: name)
 end
 
@@ -29,7 +29,7 @@ if QuoteRequest.none?
     notes: "Pour scheduled for the 15th — need it on site the day before."
   )
 
-  [["Travis Perkins", 92_50, 3], ["Jewson", 88_00, 5], ["BuildBase", 95_00, 1]].each do |name, pence, days|
+  [ [ "Travis Perkins", 92_50, 3 ], [ "Jewson", 88_00, 5 ], [ "BuildBase", 95_00, 1 ] ].each do |name, pence, days|
     request.quotes.create!(supplier: Supplier.find_by!(name: name), price_pence: pence, lead_time_days: days)
   end
 end

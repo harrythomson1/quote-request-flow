@@ -1,7 +1,6 @@
 # encoding : utf-8
 
 MoneyRails.configure do |config|
-
   # To set the default currency
   #
   # Single-currency app: everything is GBP, so we set it globally and skip a

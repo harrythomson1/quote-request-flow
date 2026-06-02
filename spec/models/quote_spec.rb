@@ -53,22 +53,22 @@ RSpec.describe Quote, type: :model do
     let!(:fast)  { create(:quote, quote_request: request, price_pence: 30_00, lead_time_days: 1) }
 
     it "orders by price (cheapest first) by default" do
-      expect(request.quotes.ranked).to eq([cheap, mid, fast])
+      expect(request.quotes.ranked).to eq([ cheap, mid, fast ])
     end
 
     it "orders by lead time (fastest first) when asked" do
-      expect(request.quotes.ranked(by: "lead_time")).to eq([fast, mid, cheap])
+      expect(request.quotes.ranked(by: "lead_time")).to eq([ fast, mid, cheap ])
     end
 
     it "falls back to price ordering for an unknown sort key" do
-      expect(request.quotes.ranked(by: "bogus")).to eq([cheap, mid, fast])
+      expect(request.quotes.ranked(by: "bogus")).to eq([ cheap, mid, fast ])
     end
 
     it "breaks ties with the secondary key" do
       tie = create(:quote, quote_request: request, price_pence: 10_00, lead_time_days: 2)
 
       # Two quotes at £10.00: the faster one (tie) sorts ahead of cheap.
-      expect(request.quotes.ranked(by: "price").first(2)).to eq([tie, cheap])
+      expect(request.quotes.ranked(by: "price").first(2)).to eq([ tie, cheap ])
     end
   end
 end

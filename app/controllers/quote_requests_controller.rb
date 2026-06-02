@@ -27,6 +27,6 @@ class QuoteRequestsController < ApplicationController
   private
 
   def quote_request_params
-    params.expect(quote_request: [:material_id, :quantity, :delivery_postcode, :customer_name, :customer_email, :notes])
+    params.expect(quote_request: [ :material_id, :quantity, :delivery_postcode, :customer_name, :customer_email, :notes ])
   end
 end
