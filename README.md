@@ -1,24 +1,56 @@
-# README
+# Materials Market — Quote Flow
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A small Rails app modelling quote requests for heavy building materials:
 
-Things you may want to cover:
+1. A **customer** requests a quote for a single material (quantity, delivery postcode, contact details).
+2. **Suppliers** respond with a unit price and a lead time.
+3. The app **surfaces the options clearly** and lets the customer decide what "best" means — cheapest or fastest delivery — re-ranking live.
 
-* Ruby version
+## Domain model
 
-* System dependencies
+| Model          | Key fields                                                                   | Notes                                           |
+| -------------- | ---------------------------------------------------------------------------- | ----------------------------------------------- |
+| `Material`     | name, unit                                                                   | Seeded catalogue (e.g. Ready-mix concrete / m³) |
+| `Supplier`     | name                                                                         | Seeded; each quote is attributed to one         |
+| `QuoteRequest` | material, quantity, delivery_postcode, customer_name, customer_email, notes  | One request is for one material                 |
+| `Quote`        | quote_request, supplier, price_pence, lead_time_days                         | A supplier's response                           |
 
-* Configuration
+- A request `has_many :quotes`; a quote belongs to a request and a supplier.
+- Money is stored as integer pence via **money-rails** and exposed as a GBP `Money` (`price`); `Quote#total` is `price × quantity`.
+- `Quote.ranked(by:)` is the single source of truth for ordering — `"price"` or `"lead_time"`, each with a deterministic tie-breaker.
 
-* Database creation
+## Key decisions & trade-offs
 
-* Database initialization
+- **No auth (per brief):** anyone can submit a request, and anyone can respond as a supplier picked from a dropdown. The request index doubles as the suppliers' worklist.
+- **money-rails over a plain decimal:** money is the one thing worth not hand-rolling — it's integer pence under the hood (correct) and gives `£` formatting for free. The cost is one dependency on a single-currency app.
+- **Customer-defined "best":** rather than hard-coding "cheapest", the customer toggles Cheapest ↔ Fastest. `lead_time_days` is required so both orderings are total. Quantity lives on the request, so ranking by unit price is equivalent to ranking by total cost.
+- **Hotwire = one Turbo Frame:** the toggle re-renders just the quotes frame server-side (`turbo_action: advance` keeps the URL shareable). Ranking stays in Ruby — testable, with no duplicated sort logic in JS.
+- **Postcode:** presence + normalisation (upcase/strip); deliberately no strict UK regex (brittle, and rejects valid edge cases).
+- **One quote per supplier per request:** model validation backed by a composite unique index.
 
-* How to run the test suite
+## Deliberately left out (time-boxed)
 
-* Services (job queues, cache servers, search engines, etc.)
+- **Accept / negotiate / order** — the flow stops at surfacing the best option.
+- **Live broadcast of new quotes** — submitting a quote is a normal redirect. With more time it would be a Turbo Stream broadcast over Solid Cable, so every viewer updates in real time.
+- **Itemised delivery cost** — the quoted price is treated as all-in delivered.
+- **Request lifecycle/status** — a request is always open.
 
-* Deployment instructions
+## Running it
 
-* ...
+```bash
+bundle install
+bin/rails db:prepare   # create + migrate
+bin/rails db:seed      # materials, suppliers, and a demo request
+bin/rails server       # http://localhost:3000
+```
+
+## Tests
+
+```bash
+bundle exec rspec              # all specs (models, requests, system)
+bundle exec rspec spec/models  # just the model layer
+```
+
+- **Model specs** carry the weight: validations, `ranked` ordering + tie-breaks, and `total`.
+- **Request specs** cover the create/show flows (valid + invalid input).
+- **One system spec** drives headless Chrome to prove the toggle re-ranks without a full page reload.
